@@ -1,41 +1,42 @@
+// src/index.ts
 import "dotenv/config";
 import { createAgent } from "langchain";
 import { gitDiff } from "./tools.js";
 import { SYSTEM_PROMPT } from "./constants.js";
 
-const agent = createAgent({
-    model: "openai:gpt-5.4",
-    tools: [gitDiff],
-    systemPrompt: SYSTEM_PROMPT,
-});
+export async function runAgent() {
+    console.log('🚀 Starting Autonomous Tech Lead Agent...');
 
-async function run() {
+    // 1. Initialize the Agent using the new createAgent API
+    // This automatically wires up the model, tools, and the underlying LangGraph execution loop
     const agent = createAgent({
-        model: "openai:gpt-5.4",
+        model: "openai:gpt-4o", // String identifiers are fully supported here
         tools: [gitDiff],
         systemPrompt: SYSTEM_PROMPT,
     });
-    console.log('🚀 Starting Autonomous Tech Lead Agent...');
-    console.log('Queryinggit diff...');
+
+    console.log('Agent is analyzing your code...');
 
     try {
-        const { messages } = await agent.invoke({
+        // 2. Execute the agent
+        // `invoke` automatically runs the tool loop until the LLM decides it has finished
+        const response = await agent.invoke({
             messages: [
-                {
-                    role: 'user',
-                    content: 'act as a senior developer reviewing the provided git diff.'
+                { 
+                    role: "user", 
+                    content: "Execute the git_diff tool, review the output, and provide your feedback." 
                 }
             ]
         });
 
-        // Extract final agent response from the messages array
-        const agentResponse = messages.filter((msg: any) => msg._getType() === 'ai').pop();
+        // 3. Extract the final response
+        // The invoke method returns the full message history, so the final answer is the last message
+        const lastMessage = response.messages[response.messages.length - 1];
 
-        console.log('--- Final Agent Response ---');
-        console.log(agentResponse?.content);
+        console.log('\n--- Tech Lead Feedback ---');
+        console.log(lastMessage?.content);
+
     } catch (error) {
         console.error('Agent execution failed:', error);
     }
 }
-
-run();
