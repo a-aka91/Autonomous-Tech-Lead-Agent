@@ -4,12 +4,14 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "autonomous-tech-lead-agent": "dist/index.js"
+    "techlead": "dist/autonomous-tech-lead-agent-cli.js",
+    "autonomous-tech-lead-agent": "dist/autonomous-tech-lead-agent-cli.js"
   },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",
@@ -17,17 +19,25 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^25.6.2",
+    "husky": "^9.1.7",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   },
   "dependencies": {
     "@langchain/anthropic": "^1.3.29",
+    "@langchain/classic": "^1.0.32",
+    "@langchain/community": "^1.1.28",
     "@langchain/core": "^1.1.45",
+    "@langchain/langgraph": "^1.3.0",
     "@langchain/openai": "^1.4.5",
+    "@langchain/textsplitters": "^1.0.1",
     "commander": "^14.0.3",
     "dotenv": "^17.4.2",
     "execa": "^9.6.1",
     "langchain": "^1.4.0",
+    "lodash": "^4.18.1",
+    "ora": "^9.4.0",
+    "pdf-parse": "^2.4.5",
     "zod": "^4.4.3"
   }
 }
